@@ -76,7 +76,17 @@ hm-recommendation-engine/
 │   └── 13_final_test_evaluation.ipynb
 ├── reports/
 │   └── research_methodology.md
+├── src/
+│   ├── __init__.py
+│   └── evaluation.py
+├── tests/
+│   ├── test_evaluation.py
+│   └── test_notebook_syntax.py
+├── .github/
+│   └── workflows/
+│       └── quality.yml
 ├── requirements.txt
+├── pytest.ini
 └── README.md
 ```
 
@@ -167,3 +177,18 @@ The notebooks define the implementation and evaluation workflow. The metrics and
 ## Research methodology
 
 See [reports/research_methodology.md](reports/research_methodology.md) for the project objective, hypotheses, models, metrics, research experiments and safeguards.
+
+
+## Automated quality checks
+
+The GitHub Actions workflow compiles the application and source modules, validates the JSON and Python syntax of notebooks 09–13, and runs unit tests for the reusable evaluation utilities.
+
+Run the same lightweight checks locally from the repository root:
+
+```bash
+python -m pip install pytest numpy
+python -m compileall -q app src tests
+pytest -q
+```
+
+The end-to-end model experiments still require the local H&M dataset and are not run by the lightweight CI workflow.
