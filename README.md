@@ -76,6 +76,9 @@ hm-recommendation-engine/
 │   └── 13_final_test_evaluation.ipynb
 ├── reports/
 │   └── research_methodology.md
+├── scripts/
+│   ├── run_recommendation_pipeline.py
+│   └── README.md
 ├── src/
 │   ├── __init__.py
 │   └── evaluation.py
@@ -121,7 +124,25 @@ data/raw/customers.csv
 
 The raw and processed data directories are ignored by Git. The dataset must be obtained separately under the terms of its Kaggle competition access and licence.
 
-### 3. Run the notebooks in order
+### 3. Run the recommendation pipeline
+
+The repository includes a local sequential runner. From the repository root, run:
+
+```bash
+.venv/bin/python scripts/run_recommendation_pipeline.py
+```
+
+It checks the three source CSV files and required DuckDB tables, then executes notebooks 06–13 in order. It saves executed notebook copies and failure checkpoints locally under `data/processed/executed_notebooks/`. Generated artifacts remain under `data/processed/recommendation_artifacts/`. Neither the source data nor generated artifacts are uploaded to GitHub.
+
+To run only a specific part of the workflow, use `--start` and `--end`, for example:
+
+```bash
+.venv/bin/python scripts/run_recommendation_pipeline.py --start 10 --end 13
+```
+
+See [scripts/README.md](scripts/README.md) for recovery and troubleshooting instructions.
+
+### 4. Run notebooks manually (alternative)
 
 Launch Jupyter from the notebooks directory so the relative paths used in the notebooks resolve correctly:
 
