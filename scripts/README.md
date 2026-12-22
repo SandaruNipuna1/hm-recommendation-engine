@@ -44,3 +44,14 @@ To resume after a failure at notebook 10:
 ```
 
 The runner stops at the first notebook error and saves the failed notebook with its execution output for debugging. It does not modify the source notebooks or upload datasets and generated artifacts.
+
+
+## Streamlit application smoke test
+
+After running notebooks 06–13, verify the local application and generated inputs:
+
+```bash
+.venv/bin/python scripts/smoke_test_streamlit.py
+```
+
+The smoke test checks the DuckDB database, fitted M3 model, all six recommendation CSVs and evaluation summaries, then launches the app using Streamlit's headless AppTest harness. It reports whether the page starts without an uncaught exception and exposes the expected four tabs.
