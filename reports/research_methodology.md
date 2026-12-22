@@ -37,13 +37,13 @@ Temporal coverage: 2018-09-20 to 2020-09-22.
 
 ### 5. Temporal Data Split
 
-Initial proposed split:
+Final temporal split used in the implemented experiments:
 
 - Training: 2018-09-20 to 2020-07-31
 - Validation: 2020-08-01 to 2020-08-31
 - Testing: 2020-09-01 to 2020-09-22
 
-The split will be reviewed after examining transaction distributions and customer/product overlap.
+The split is applied chronologically in DuckDB. The September period remains reserved for the final test notebook.
 
 ### 6. Recommendation Models
 
@@ -60,7 +60,7 @@ The split will be reviewed after examining transaction distributions and custome
 - Recall@K
 - MAP@K
 - NDCG@K
-- Catalog coverage
+- Catalogue coverage
 - Intra-list diversity
 
 Evaluate at K = 5, 10 and 12.
