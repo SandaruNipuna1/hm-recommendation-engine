@@ -77,7 +77,7 @@ hm-recommendation-engine/
 ├── reports/
 │   ├── research_methodology.md
 │   ├── experimental_results.md
-│   ├── final_report_template.md
+│   ├── final_research_report.md
 │   └── model_card.md
 ├── scripts/
 │   ├── run_recommendation_pipeline.py
