@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOKS = [
     ROOT / "notebooks" / f"{number:02d}_{name}.ipynb"
     for number, name in [
+        (8, "item_item_cf_recommendation"),
         (9, "content_based_recommendation"),
         (10, "weighted_hybrid_recommendation"),
         (11, "customer_aware_hybrid_recommendation"),
