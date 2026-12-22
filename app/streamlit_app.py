@@ -36,17 +36,19 @@ ARTICLE_COLUMNS = [
 
 @st.cache_data(show_spinner=False)
 def load_articles() -> pd.DataFrame:
-    if DB_PATH.exists() and duckdb is not None:
+    # Prefer the source CSV so the app does not depend on the working-directory
+    # used when DuckDB views over relative CSV paths were originally created.
+    path = RAW_DIR / "articles.csv"
+    if path.is_file():
+        frame = pd.read_csv(path, dtype={"article_id": "string"})
+    elif DB_PATH.exists() and duckdb is not None:
         connection = duckdb.connect(str(DB_PATH), read_only=True)
         try:
             frame = connection.execute("SELECT * FROM articles").df()
         finally:
             connection.close()
     else:
-        path = RAW_DIR / "articles.csv"
-        if not path.exists():
-            return pd.DataFrame(columns=ARTICLE_COLUMNS)
-        frame = pd.read_csv(path, dtype={"article_id": "string"})
+        return pd.DataFrame(columns=ARTICLE_COLUMNS)
 
     frame["article_id"] = frame["article_id"].astype(str)
     keep = [column for column in ARTICLE_COLUMNS if column in frame.columns]
@@ -55,17 +57,19 @@ def load_articles() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def load_customers() -> pd.DataFrame:
-    if DB_PATH.exists() and duckdb is not None:
+    # As above, prefer the CSV to avoid relative-path resolution issues in
+    # DuckDB views; the database remains a fallback for materialized tables.
+    path = RAW_DIR / "customers.csv"
+    if path.is_file():
+        frame = pd.read_csv(path, dtype={"customer_id": "string"})
+    elif DB_PATH.exists() and duckdb is not None:
         connection = duckdb.connect(str(DB_PATH), read_only=True)
         try:
             frame = connection.execute("SELECT * FROM customers").df()
         finally:
             connection.close()
     else:
-        path = RAW_DIR / "customers.csv"
-        if not path.exists():
-            return pd.DataFrame()
-        frame = pd.read_csv(path, dtype={"customer_id": "string"})
+        return pd.DataFrame()
 
     if "customer_id" in frame.columns:
         frame["customer_id"] = frame["customer_id"].astype(str)
