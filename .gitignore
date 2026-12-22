@@ -31,3 +31,6 @@ models/*
 # IDE
 .idea/
 .vscode/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
