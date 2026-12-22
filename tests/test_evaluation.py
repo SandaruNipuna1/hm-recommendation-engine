@@ -19,7 +19,7 @@ def test_metrics_for_known_ranking():
 
     assert precision_at_k(recommended, relevant, 3) == pytest.approx(2 / 3)
     assert recall_at_k(recommended, relevant, 3) == pytest.approx(1.0)
-    assert average_precision_at_k(recommended, relevant, 3) == pytest.approx(0.75)
+    assert average_precision_at_k(recommended, relevant, 3) == pytest.approx(7 / 12)
 
     expected_ndcg = (
         (1 / math.log2(3)) + (1 / math.log2(4))
