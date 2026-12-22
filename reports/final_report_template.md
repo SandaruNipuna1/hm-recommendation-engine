@@ -20,7 +20,25 @@ Investigate whether combining collaborative filtering, product metadata and cust
 
 ## 2. Related work
 
-[Discuss popularity-based recommendation, collaborative filtering, content-based filtering, hybrid recommenders and cold-start strategies. Cite the literature used.]
+### 2.1 Collaborative filtering
+
+Collaborative filtering uses patterns in user-item interactions to infer which items may be relevant to a user. Neighbourhood-based item-item methods compute similarities between items from the interaction histories of users and recommend items related to those a customer has previously interacted with. Sarwar et al. (2001) describe item-based collaborative filtering and compare similarity-based recommendation approaches. This provides the conceptual basis for M2, which uses cosine similarity between article interaction vectors.
+
+Latent-factor models represent users and items in a lower-dimensional space and use their learned factors to estimate preference. Koren, Bell and Volinsky (2009) review matrix factorization techniques for recommender systems. For implicit feedback, such as purchases rather than explicit ratings, Hu, Koren and Volinsky (2008) describe a confidence-weighted factorization approach that distinguishes observed positive interactions from missing interactions. These methods motivate M1 (Implicit ALS).
+
+### 2.2 Content-based recommendation
+
+Content-based recommendation represents items using their attributes and builds a user profile from attributes of items the user has previously preferred. Lops, de Gemmis and Semeraro (2011) review content-based recommendation architectures, item representations, user profiles and their advantages and limitations. In this project, M3 uses article names, product types, groups, colours, departments and textual descriptions to construct TF-IDF vectors; cosine similarity is used to identify related articles.
+
+### 2.3 Hybrid recommendation
+
+Hybrid recommenders combine two or more recommendation strategies in an effort to use complementary signals and reduce weaknesses of individual approaches. Burke (2002) surveys hybrid recommender designs and experiments. M4 follows a rank-fusion approach because the component systems produce scores on different scales. M5 adds a segment-level popularity signal derived from customer attributes.
+
+### 2.4 Evaluation
+
+Herlocker et al. (2004) discuss the design choices involved in evaluating collaborative filtering recommenders, including user tasks, datasets, prediction-quality measures and evaluation beyond accuracy. This project therefore reports multiple ranking measures together with catalogue coverage, metadata-based intra-list diversity and cold-start prevalence. These offline measures describe different system properties and should not be interpreted as direct evidence of user satisfaction or online business impact.
+
+The H&M Group Kaggle competition describes the source data as customer purchase histories and article/customer metadata for predicting customers' next purchases. The temporal split used in this project is a project-defined monthly validation/test design rather than the original competition's next-seven-day submission task (H&M Group, 2022).
 
 ## 3. Dataset and exploratory analysis
 
@@ -90,7 +108,19 @@ Within this sampled-catalogue offline experiment, ALS was a strong individual mo
 
 ## References
 
-[Insert academic and dataset references using the required citation style.]
+Burke, R. (2002). Hybrid recommender systems: Survey and experiments. *User Modeling and User-Adapted Interaction, 12*, 331–370. https://doi.org/10.1023/A:1021240730564
+
+Herlocker, J. L., Konstan, J. A., Terveen, L. G., & Riedl, J. T. (2004). Evaluating collaborative filtering recommender systems. *ACM Transactions on Information Systems, 22*(1), 5–53. https://doi.org/10.1145/963770.963772
+
+H&M Group. (2022). *H&M Personalized Fashion Recommendations* [Kaggle competition and dataset]. Kaggle. https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations
+
+Hu, Y., Koren, Y., & Volinsky, C. (2008). Collaborative filtering for implicit feedback datasets. In *Proceedings of the 2008 IEEE International Conference on Data Mining* (pp. 263–272). IEEE. https://doi.org/10.1109/ICDM.2008.22
+
+Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix factorization techniques for recommender systems. *Computer, 42*(8), 30–37. https://doi.org/10.1109/MC.2009.263
+
+Lops, P., de Gemmis, M., & Semeraro, G. (2011). Content-based recommender systems: State of the art and trends. In F. Ricci, L. Rokach, B. Shapira, & P. B. Kantor (Eds.), *Recommender Systems Handbook* (pp. 73–105). Springer. https://doi.org/10.1007/978-0-387-85820-3_3
+
+Sarwar, B., Karypis, G., Konstan, J. A., & Riedl, J. (2001). Item-based collaborative filtering recommendation algorithms. In *Proceedings of the 10th International Conference on World Wide Web* (pp. 285–295). ACM. https://doi.org/10.1145/371920.372071
 
 ## Appendix
 
