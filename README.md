@@ -215,3 +215,12 @@ pytest -q
 ```
 
 The end-to-end model experiments still require the local H&M dataset and are not run by the lightweight CI workflow.
+
+
+After running the local pipeline, print the generated experiment metrics with:
+
+```bash
+.venv/bin/python scripts/summarize_results.py
+```
+
+See [scripts/results_summary_README.md](scripts/results_summary_README.md) for details.
