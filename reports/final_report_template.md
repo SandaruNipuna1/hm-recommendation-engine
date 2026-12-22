@@ -42,7 +42,25 @@ The H&M Group Kaggle competition describes the source data as customer purchase 
 
 ## 3. Dataset and exploratory analysis
 
-The dataset includes transactions_train.csv, articles.csv and customers.csv. The transaction table contains 31,788,324 records from 20 September 2018 to 22 September 2020. The chronological split contains 29,752,863 training transactions, 1,237,192 validation transactions and 798,269 final test transactions. The high-dimensional recommendation experiments use a deterministic sample of 50,000 training customers and their 69,314-article candidate catalogue. Further EDA and metadata-quality findings should be drawn from notebooks 01–05.
+The dataset includes `transactions_train.csv`, `articles.csv` and `customers.csv`. The transaction table contains 31,788,324 records from 20 September 2018 to 22 September 2020. The chronological split contains 29,752,863 training transactions, 1,237,192 validation transactions and 798,269 final test transactions.
+
+### 3.1 Customer characteristics and activity
+
+The exploratory analysis found 1,356,119 known age values, with a mean age of 36.39 years and median age of 32. Missing age values represented 1.16% of customer records. The largest customer segment was aged 20–29 (524,688 customers). In the customer activity analysis, approximately 36.95% of customers recorded 1–5 transactions, 34.79% recorded 6–20, 22.24% recorded 21–100 and 3.79% recorded more than 100 transactions.
+
+The training-period age-based purchasing analysis found that customers aged 25–34 had the highest average activity (28.39 transactions and 24.28 unique articles). These are descriptive associations and do not establish that age causes purchasing behaviour.
+
+### 3.2 Article catalogue and metadata quality
+
+The article catalogue contained 105,542 articles, 131 product types and 19 product groups. Trousers were the largest product type (11,169 articles), while Garment Upper body was the largest product group (42,741 articles). Product descriptions had 416 missing values (0.39%), giving 99.61% description coverage. The average description length was approximately 142 characters and the median was 132 characters. Black was the most common perceived colour, followed by blue and white.
+
+The exploratory analysis found that product descriptions contained terms relating to materials and garment structure, including cotton, fabric, sleeves, waist, front and back. These attributes informed the M3 TF-IDF feature construction. Product descriptions with missing values were retained and treated as empty strings during text preprocessing.
+
+### 3.3 Temporal purchasing patterns
+
+The dataset covered 25 monthly periods. Average monthly transaction volume was approximately 1.27 million, with the highest monthly volume in June 2019 (approximately 1.91 million). The first and last months were incomplete because they coincide with the dataset's observation boundaries. The observed changes in transaction activity supported using chronological rather than random data splitting.
+
+The high-dimensional recommendation experiments then used a deterministic sample of 50,000 training customers and their 69,314-article candidate catalogue.
 
 ## 4. Methodology
 
