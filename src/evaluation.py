@@ -6,6 +6,7 @@ H&M dataset, making their behaviour straightforward to unit test.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+import math
 from typing import Any
 
 
@@ -58,7 +59,7 @@ def ndcg_at_k(
         return 0.0
 
     dcg = sum(
-        1.0 / __import__("math").log2(rank + 1)
+        1.0 / math.log2(rank + 1)
         for rank, item in enumerate(recommended[:k], start=1)
         if item in relevant
     )
@@ -85,8 +86,6 @@ def rank_gain(rank: int) -> float:
     """Convert a one-based recommendation rank into a comparable gain."""
     if rank < 1:
         raise ValueError("rank must be one-based and greater than zero")
-    import math
-
     return 1.0 / math.log2(rank + 1.0)
 
 
