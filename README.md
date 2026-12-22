@@ -168,6 +168,16 @@ Run the notebooks in numerical order:
 
 Notebook 02 creates the local DuckDB database at `data/processed/hm_recommendations.duckdb`. The recommendation notebooks write derived CSV outputs to `data/processed/recommendation_artifacts/`. Notebook 09 writes `models/m3_content_model.joblib`. These generated files are intentionally not tracked in Git.
 
+## Test the application
+
+After notebooks 06–13 complete, run the Streamlit headless smoke test from the repository root:
+
+```bash
+.venv/bin/python scripts/smoke_test_streamlit.py
+```
+
+This checks that the local database, generated recommendations, fitted M3 content model and four application tabs can be loaded without an uncaught Streamlit exception.
+
 ## Run the application
 
 After running notebooks 06–13, return to the repository root and launch:
