@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APP_PATH = ROOT / "app" / "streamlit_app.py"
 DB_PATH = ROOT / "data" / "processed" / "hm_recommendations.duckdb"
+RAW_DIR = ROOT / "data" / "raw"
 MODEL_PATH = ROOT / "models" / "m3_content_model.joblib"
 ARTIFACT_DIR = ROOT / "data" / "processed" / "recommendation_artifacts"
 
@@ -32,7 +33,13 @@ REQUIRED_ARTIFACTS = [
 
 def main() -> int:
     print("H&M Streamlit application smoke test")
-    required = [APP_PATH, DB_PATH, MODEL_PATH]
+    required = [
+        APP_PATH,
+        RAW_DIR / "articles.csv",
+        RAW_DIR / "customers.csv",
+        DB_PATH,
+        MODEL_PATH,
+    ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
     missing.extend(
         str((ARTIFACT_DIR / name).relative_to(ROOT))
